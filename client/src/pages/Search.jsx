@@ -148,7 +148,10 @@ function Search() {
                   <div className="flex items-center gap-2">
                     <FileText size={18} className="text-blue-600" />
 
-                    <h3 className="font-bold">{result.fileName}</h3>
+                    <h3 className="font-bold">
+                      {result.fileName}
+                      {result.page ? ` · p. ${result.page}` : ""}
+                    </h3>
                   </div>
 
                   <p className="mt-3 text-sm text-slate-600">

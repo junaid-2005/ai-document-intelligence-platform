@@ -190,6 +190,7 @@ function AIChat() {
           role: "assistant",
           content: aiAnswer,
           chunks: response.retrievedChunks,
+          sources: response.sources || [],
         },
       ]);
 
@@ -437,6 +438,46 @@ function AIChat() {
                             <div className="mt-5 inline-flex rounded-full bg-blue-100 px-4 py-1 text-xs font-semibold text-blue-700">
                               {msg.chunks} Relevant Chunks
                             </div>
+                          )}
+
+                          {msg.sources?.some((source) => source.page) && (
+                            <details className="mt-4 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm">
+                              <summary className="cursor-pointer font-semibold text-slate-700">
+                                Sources:{" "}
+                                {[
+                                  ...new Set(
+                                    [...msg.sources]
+                                      .sort((a, b) => Number(b.cited) - Number(a.cited))
+                                      .filter((source) => source.page)
+                                      .map((source) => `p. ${source.page}`),
+                                  ),
+                                ].join(", ")}
+                              </summary>
+
+                              <ul className="mt-3 space-y-2">
+                                {msg.sources
+                                  .filter((source) => source.page)
+                                  .map((source, i) => (
+                                    <li
+                                      key={i}
+                                      className="rounded-xl bg-white p-3 text-xs leading-6 text-slate-600"
+                                    >
+                                      <span
+                                        className={`mr-2 rounded-full px-2 py-0.5 font-semibold ${
+                                          source.cited
+                                            ? "bg-green-100 text-green-700"
+                                            : "bg-slate-200 text-slate-600"
+                                        }`}
+                                      >
+                                        p. {source.page}
+                                        {source.cited ? " · cited" : ""}
+                                      </span>
+                                      {source.snippet}
+                                      {"…"}
+                                    </li>
+                                  ))}
+                              </ul>
+                            </details>
                           )}
                         </div>
                       )}

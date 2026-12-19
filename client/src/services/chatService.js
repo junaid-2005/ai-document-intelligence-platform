@@ -22,5 +22,6 @@ export const askDocument = async (documentId, question, replyTo = null) => {
   return {
     answer: data.answer,
     retrievedChunks: data.retrievedChunks,
+    sources: data.sources || [],
   };
 };
