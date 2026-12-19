@@ -1,0 +1,16 @@
+[
+  {
+    "question": "REPLACE: a factual question whose answer is a specific phrase or number in your PDF",
+    "mustInclude": ["REPLACE: exact words/number the correct answer must contain"],
+    "expectedPages": [1]
+  },
+  {
+    "question": "REPLACE: a question needing two facts from different places (use mustInclude with 2 items)",
+    "mustInclude": ["fact one", "fact two"],
+    "expectedPages": [2, 5]
+  },
+  {
+    "question": "REPLACE: a question the PDF does NOT answer (should be refused, not guessed)",
+    "shouldAbstain": true
+  }
+]
