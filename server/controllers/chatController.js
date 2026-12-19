@@ -1,102 +1,83 @@
 const supabase = require("../config/supabase");
+const env = require("../config/env");
+const { assertOwnsDocument } = require("../services/documents");
+const { reserveUsage, refundUsage } = require("../services/usage");
+const { searchDocumentChunks } = require("../services/retrieval");
+const { generateAnswer } = require("../services/gemini");
+const { buildContext, buildSources } = require("../lib/rag");
 
-const searchRelevantChunks = require("../utils/searchRelevantChunks");
-const askGemini = require("../utils/askGemini");
-const saveChatHistory = require("../utils/saveChatHistory");
-const getRecentChatHistory = require("../utils/getRecentChatHistory");
-const checkChatLimit = require("../utils/checkChatLimit");
+const NOT_FOUND_ANSWER = "I could not find this information in the uploaded document.";
+
+const recentHistory = async (userId, documentId) => {
+  const { data, error } = await supabase
+    .from("chat_history")
+    .select("question, answer")
+    .eq("user_id", userId)
+    .eq("document_id", documentId)
+    .order("created_at", { ascending: false })
+    .limit(10);
+
+  if (error) {
+    console.error("history load failed:", error.message);
+    return [];
+  }
+  return data || [];
+};
 
 const chatWithDocument = async (req, res) => {
+  const userId = req.user.id;
+  const { documentId } = req.validated.params;
+  const { question, replyTo } = req.body;
+  const limit = env.limits.chatPerDay;
+
+  await assertOwnsDocument(userId, documentId);
+
+  // Reserve first (atomic), refund if nothing useful is produced.
+  const used = await reserveUsage(userId, "chat", limit);
+
   try {
-    const { documentId } = req.params;
-    const { question, replyTo } = req.body;
+    const chunks = await searchDocumentChunks(question, documentId);
 
-    if (!question || !question.trim()) {
-      return res.status(400).json({
-        success: false,
-        message: "Question is required.",
+    if (chunks.length === 0) {
+      await refundUsage(userId, "chat");
+      return res.status(200).json({
+        success: true,
+        answer: NOT_FOUND_ANSWER,
+        sources: [],
+        retrievedChunks: 0,
+        remainingChats: limit - (used - 1),
       });
     }
 
-    const usage = await checkChatLimit(req.user.id);
+    const conversation = await recentHistory(userId, documentId);
 
-    const { data: document, error: documentError } = await supabase
-      .from("documents")
-      .select("id")
-      .eq("id", Number(documentId))
-      .eq("user_id", req.user.id)
-      .single();
-
-    if (documentError || !document) {
-      return res.status(404).json({
-        success: false,
-        message: "Document not found.",
-      });
-    }
-
-    const chunks = await searchRelevantChunks(question, Number(documentId));
-
-    if (!chunks || chunks.length === 0) {
-      return res.status(400).json({
-        success: false,
-        message: "No relevant information found in the uploaded document.",
-      });
-    }
-
-    const context = chunks.map((chunk) => chunk.chunk_text).join("\n\n");
-
-    const conversation = await getRecentChatHistory(
-      req.user.id,
-      Number(documentId),
-    );
-
-    const geminiResponse = await askGemini(
-      context,
+    const answer = await generateAnswer({
+      context: buildContext(chunks),
       question,
       conversation,
-      replyTo,
-    );
+      replyTo: replyTo || null,
+    });
 
-    const answer =
-      typeof geminiResponse === "string"
-        ? geminiResponse
-        : geminiResponse.answer;
-
-    await saveChatHistory(
-      req.user.id,
-      Number(documentId),
+    const { error: saveError } = await supabase.from("chat_history").insert({
+      user_id: userId,
+      document_id: documentId,
       question,
       answer,
-      replyTo,
-    );
-
-    const { error: updateError } = await supabase
-      .from("daily_usage")
-      .update({
-        chat_count: usage.chat_count + 1,
-      })
-      .eq("id", usage.id);
-
-    if (updateError) {
-      throw updateError;
-    }
+      reply_to: replyTo || null,
+    });
+    if (saveError) throw saveError;
 
     return res.status(200).json({
       success: true,
       answer,
+      sources: buildSources(chunks, answer),
       retrievedChunks: chunks.length,
-      remainingChats: 15 - (usage.chat_count + 1),
+      remainingChats: limit - used,
     });
   } catch (error) {
-    console.error(error);
-
-    return res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    await refundUsage(userId, "chat");
+    throw error;
   }
 };
 
-module.exports = {
-  chatWithDocument,
-};
+module.exports = { chatWithDocument };

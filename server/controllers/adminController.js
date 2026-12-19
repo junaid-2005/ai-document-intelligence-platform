@@ -1,121 +1,56 @@
 const supabase = require("../config/supabase");
+const { parsePagination } = require("../lib/pagination");
+
+const countOf = async (table, filter) => {
+  let query = supabase.from(table).select("*", { count: "exact", head: true });
+  if (filter) query = filter(query);
+  const { count, error } = await query;
+  if (error) throw error;
+  return count || 0;
+};
 
 const getAdminDashboard = async (req, res) => {
-  try {
-    const userId = req.user.id;
+  const { page, limit, from } = parsePagination(req.query, {
+    defaultLimit: 100,
+    maxLimit: 200,
+  });
 
-    const { data: profile, error: profileError } = await supabase
-      .from("profiles")
-      .select("is_admin")
-      .eq("id", userId)
-      .single();
+  const [users, documents, chats, summaries, usersPage] = await Promise.all([
+    countOf("profiles"),
+    countOf("documents"),
+    countOf("chat_history"),
+    countOf("documents", (q) => q.not("summary", "is", null)),
+    supabase.rpc("admin_user_stats", { p_limit: limit, p_offset: from }),
+  ]);
 
-    if (profileError) {
-      throw profileError;
-    }
+  if (usersPage.error) throw usersPage.error;
 
-    if (!profile?.is_admin) {
-      return res.status(403).json({
-        success: false,
-        message: "Access denied.",
-      });
-    }
+  const rows = (usersPage.data || []).map((u) => ({
+    ...u,
+    documents: Number(u.documents),
+    summaries: Number(u.summaries),
+    chats: Number(u.chats),
+    storage_bytes: Number(u.storage_bytes),
+  }));
 
-    const { count: userCount = 0 } = await supabase
-      .from("profiles")
-      .select("*", {
-        count: "exact",
-        head: true,
-      });
+  // Storage across ALL users, not just this page.
+  const { data: sizes, error: sizeError } = await supabase.from("documents").select("file_size");
+  if (sizeError) throw sizeError;
+  const totalStorage = (sizes || []).reduce((sum, d) => sum + (d.file_size || 0), 0);
 
-    const { count: documentCount = 0 } = await supabase
-      .from("documents")
-      .select("*", {
-        count: "exact",
-        head: true,
-      });
-
-    const { count: chatCount = 0 } = await supabase
-      .from("chat_history")
-      .select("*", {
-        count: "exact",
-        head: true,
-      });
-
-    const { count: summaryCount = 0 } = await supabase
-      .from("documents")
-      .select("*", {
-        count: "exact",
-        head: true,
-      })
-      .not("summary", "is", null);
-
-    const { data: users = [], error: usersError } = await supabase
-      .from("profiles")
-      .select("*")
-      .order("created_at", {
-        ascending: false,
-      });
-
-    if (usersError) {
-      throw usersError;
-    }
-
-    const enrichedUsers = await Promise.all(
-      users.map(async (user) => {
-        const { data: docs = [] } = await supabase
-          .from("documents")
-          .select("file_size, summary")
-          .eq("user_id", user.id);
-
-        const { count: chats = 0 } = await supabase
-          .from("chat_history")
-          .select("*", {
-            count: "exact",
-            head: true,
-          })
-          .eq("user_id", user.id);
-
-        return {
-          ...user,
-          documents: docs.length,
-          summaries: docs.filter((doc) => doc.summary).length,
-          chats,
-          storage_bytes: docs.reduce(
-            (sum, doc) => sum + (doc.file_size || 0),
-            0,
-          ),
-        };
-      }),
-    );
-
-    const totalStorage = enrichedUsers.reduce(
-      (sum, user) => sum + user.storage_bytes,
-      0,
-    );
-
-    return res.json({
-      success: true,
-      stats: {
-        users: userCount,
-        documents: documentCount,
-        chats: chatCount,
-        summaries: summaryCount,
-        storageBytes: totalStorage,
-        storageMB: Number((totalStorage / 1024 / 1024).toFixed(2)),
-      },
-      users: enrichedUsers,
-    });
-  } catch (error) {
-    console.error(error);
-
-    return res.status(500).json({
-      success: false,
-      message: error.message,
-    });
-  }
+  res.json({
+    success: true,
+    stats: {
+      users,
+      documents,
+      chats,
+      summaries,
+      storageBytes: totalStorage,
+      storageMB: Number((totalStorage / 1024 / 1024).toFixed(2)),
+    },
+    users: rows,
+    pagination: { page, limit, total: users, totalPages: Math.max(1, Math.ceil(users / limit)) },
+  });
 };
 
-module.exports = {
-  getAdminDashboard,
-};
+module.exports = { getAdminDashboard };

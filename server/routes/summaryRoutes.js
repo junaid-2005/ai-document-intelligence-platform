@@ -1,11 +1,18 @@
 const express = require("express");
 
-const router = express.Router();
-
 const authMiddleware = require("../middleware/authMiddleware");
-
+const { ai: aiLimiter } = require("../middleware/rateLimit");
+const { validate, idParam } = require("../middleware/validate");
 const { generateSummary } = require("../controllers/summaryController");
 
-router.post("/:documentId", authMiddleware, generateSummary);
+const router = express.Router();
+
+router.post(
+  "/:documentId",
+  authMiddleware,
+  aiLimiter,
+  validate({ params: idParam("documentId") }),
+  generateSummary,
+);
 
 module.exports = router;

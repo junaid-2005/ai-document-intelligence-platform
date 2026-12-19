@@ -1,37 +1,18 @@
-const supabase =
-  require("../config/supabase");
+const supabase = require("../config/supabase");
+const AppError = require("../lib/AppError");
 
-const adminMiddleware =
-  async (req, res, next) => {
-    try {
-      const { data, error } =
-        await supabase
-          .from("profiles")
-          .select("is_admin")
-          .eq("id", req.user.id)
-          .single();
+/** Must run after authMiddleware. Checks is_admin with the service role. */
+const adminMiddleware = async (req, res, next) => {
+  const { data, error } = await supabase
+    .from("profiles")
+    .select("is_admin")
+    .eq("id", req.user.id)
+    .maybeSingle();
 
-      if (
-        error ||
-        !data ||
-        !data.is_admin
-      ) {
-        return res.status(403).json({
-          success: false,
-          message:
-            "Admin access required",
-        });
-      }
+  if (error) throw error;
+  if (!data?.is_admin) throw new AppError(403, "Admin access required.", "forbidden");
 
-      next();
-    } catch (error) {
-      return res.status(500).json({
-        success: false,
-        message:
-          "Admin verification failed",
-      });
-    }
-  };
+  next();
+};
 
-module.exports =
-  adminMiddleware;
+module.exports = adminMiddleware;

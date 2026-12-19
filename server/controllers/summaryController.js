@@ -1,84 +1,46 @@
 const supabase = require("../config/supabase");
+const env = require("../config/env");
+const AppError = require("../lib/AppError");
+const { assertOwnsDocument } = require("../services/documents");
+const { reserveUsage, refundUsage } = require("../services/usage");
+const { generateSummary } = require("../services/gemini");
 
-const askGemini = require("../utils/askGemini");
-const checkSummaryLimit = require("../utils/checkSummaryLimit");
+const regenerateSummary = async (req, res) => {
+  const userId = req.user.id;
+  const { documentId } = req.validated.params;
 
-const generateSummary = async (req, res) => {
+  await assertOwnsDocument(userId, documentId);
+
+  const { data: textRow, error: textError } = await supabase
+    .from("document_texts")
+    .select("extracted_text")
+    .eq("document_id", documentId)
+    .maybeSingle();
+
+  if (textError) throw textError;
+  if (!textRow) throw new AppError(404, "Document text not found.", "not_found");
+
+  const used = await reserveUsage(userId, "summary", env.limits.summaryPerDay);
+
   try {
-    const { documentId } = req.params;
+    const summary = await generateSummary(textRow.extracted_text, "structured");
 
-    const usage = await checkSummaryLimit(req.user.id);
-
-    const { data: document, error: documentError } = await supabase
+    const { error: updateError } = await supabase
       .from("documents")
-      .select("id")
-      .eq("id", Number(documentId))
-      .eq("user_id", req.user.id)
-      .single();
+      .update({ summary })
+      .eq("id", documentId)
+      .eq("user_id", userId);
+    if (updateError) throw updateError;
 
-    if (documentError || !document) {
-      return res.status(404).json({
-        success: false,
-        message: "Document not found.",
-      });
-    }
-
-    const { data: textData, error: textError } = await supabase
-      .from("document_texts")
-      .select("extracted_text")
-      .eq("document_id", Number(documentId))
-      .single();
-
-    if (textError || !textData) {
-      return res.status(404).json({
-        success: false,
-        message: "Document text not found.",
-      });
-    }
-
-    const summary = await askGemini(
-      textData.extracted_text,
-      "Generate a professional structured summary of this document.",
-    );
-
-    const finalSummary =
-      typeof summary === "string"
-        ? summary
-        : summary.answer || JSON.stringify(summary);
-
-    const { error: updateDocError } = await supabase
-      .from("documents")
-      .update({
-        summary: finalSummary,
-      })
-      .eq("id", Number(documentId));
-
-    if (updateDocError) throw updateDocError;
-
-    const { error: usageError } = await supabase
-      .from("daily_usage")
-      .update({
-        summary_count: usage.summary_count + 1,
-      })
-      .eq("id", usage.id);
-
-    if (usageError) throw usageError;
-
-    return res.status(200).json({
+    res.status(200).json({
       success: true,
-      summary: finalSummary,
-      remainingSummaries: 5 - (usage.summary_count + 1),
+      summary,
+      remainingSummaries: env.limits.summaryPerDay - used,
     });
   } catch (error) {
-    console.error(error);
-
-    return res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    await refundUsage(userId, "summary");
+    throw error;
   }
 };
 
-module.exports = {
-  generateSummary,
-};
+module.exports = { generateSummary: regenerateSummary };

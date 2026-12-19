@@ -1,17 +1,11 @@
 const express = require("express");
 
+const authMiddleware = require("../middleware/authMiddleware");
+const adminMiddleware = require("../middleware/adminMiddleware");
+const { getAdminDashboard } = require("../controllers/adminController");
+
 const router = express.Router();
 
-const authMiddleware = require("../middleware/authMiddleware");
-
-const {
-  getAdminDashboard,
-} = require("../controllers/adminController");
-
-router.get(
-  "/dashboard",
-  authMiddleware,
-  getAdminDashboard
-);
+router.get("/dashboard", authMiddleware, adminMiddleware, getAdminDashboard);
 
 module.exports = router;
