@@ -1,4 +1,4 @@
-name: CI
+﻿name: CI
 
 on:
   push:
@@ -33,9 +33,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: client/package-lock.json
-      - run: npm ci
+      # npm install, not npm ci: a lockfile written on Windows omits optional
+      # Linux-only packages, which makes npm ci fail on the Linux runner.
+      - run: npm install
       # Lint reports React 19 hook-rule errors in older components; tracked as a warning for now.
       - run: npm run lint
         continue-on-error: true
