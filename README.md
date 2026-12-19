@@ -1,8 +1,8 @@
-# DocAI: AI Document Intelligence Platform
+﻿# DocAI: AI Document Intelligence Platform
 
 Upload a PDF, get an AI summary, and chat with it. Every answer is grounded in the document and **cites the page it came from**.
 
-**Live demo:** _add your Vercel link_ &nbsp;|&nbsp; **Stack:** React, Node.js/Express, PostgreSQL + pgvector (Supabase), Gemini API
+**Live demo:** https://ai-document-intelligence-platform-azure.vercel.app &nbsp;|&nbsp; **Stack:** React, Node.js/Express, PostgreSQL + pgvector (Supabase), Gemini API
 
 ## How it works
 
@@ -115,3 +115,4 @@ Latest run (YYYY-MM-DD, N questions on <document>): answer accuracy X%, retrieva
 - Chunks do not span page boundaries, so a fact split across two pages can be missed.
 - Brute-force vector search per document (no ANN index); fine at this size (hundreds of chunks per document).
 - Free-tier hosting cold starts add latency to the first request.
+
