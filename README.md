@@ -1,4 +1,4 @@
-﻿# DocAI: AI Document Intelligence Platform
+# DocAI: AI Document Intelligence Platform
 
 Upload a PDF, get an AI summary, and chat with it. Every answer is grounded in the document and **cites the page it came from**.
 
@@ -106,8 +106,17 @@ CHAT_DAILY_LIMIT=500 npm start                       # terminal 1
 npm run eval                                         # terminal 2
 ```
 
-<!-- Paste your latest results here, for example:
-Latest run (YYYY-MM-DD, N questions on <document>): answer accuracy X%, retrieval hit rate X%, citation accuracy X%, median latency X ms. -->
+**Latest run (December 2026):** 36 questions about a 9-page project report (30 with an answer in the document, 6 without), sent to the real pipeline (Supabase pgvector + Gemini).
+
+| Metric | Result |
+| --- | --- |
+| Answer accuracy (30 answerable questions) | 100% (30/30) |
+| Retrieval hit rate (the answer's page was retrieved) | 96.7% (29/30) |
+| Citation accuracy (the answer cited the right page) | 96.7% (29/30) |
+| Refusal accuracy (6 questions not in the document) | 100% (6/6) |
+| Latency per answer | median 3.3 s, p95 4.7 s |
+
+The question set is in [`server/eval/questions.json`](server/eval/questions.json) and the raw answers in [`server/eval/results.json`](server/eval/results.json). The questions were written by the author from the same document, so this is a sanity benchmark rather than an independent one.
 
 ## Known limitations
 

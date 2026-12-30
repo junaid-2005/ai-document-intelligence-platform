@@ -1,0 +1,315 @@
+[
+  {
+    "question": "Which frontend framework and build tool does DocAI use?",
+    "mustInclude": [
+      "react",
+      "vite"
+    ],
+    "expectedPages": [
+      2,
+      4
+    ]
+  },
+  {
+    "question": "What is the maximum number of chats a user can have per day?",
+    "mustInclude": [
+      "15 chat"
+    ],
+    "expectedPages": [
+      7
+    ]
+  },
+  {
+    "question": "How many summaries can a user generate per day?",
+    "mustInclude": [
+      "5 summar"
+    ],
+    "expectedPages": [
+      7
+    ]
+  },
+  {
+    "question": "What must a user do before using a different PDF?",
+    "mustInclude": [
+      "delet"
+    ],
+    "expectedPages": [
+      7
+    ]
+  },
+  {
+    "question": "Which service handles user authentication?",
+    "mustInclude": [
+      "supabase auth"
+    ],
+    "expectedPages": [
+      4,
+      6
+    ]
+  },
+  {
+    "question": "Which AI provider is used for summarization and question answering?",
+    "mustInclude": [
+      "gemini"
+    ],
+    "expectedPages": [
+      2,
+      5
+    ]
+  },
+  {
+    "question": "What does RAG stand for in this project?",
+    "mustInclude": [
+      "retrieval-augmented generation"
+    ],
+    "expectedPages": [
+      2
+    ]
+  },
+  {
+    "question": "Which CSS framework is used for styling?",
+    "mustInclude": [
+      "tailwind"
+    ],
+    "expectedPages": [
+      4
+    ]
+  },
+  {
+    "question": "Which library is used to show charts on the dashboard?",
+    "mustInclude": [
+      "recharts"
+    ],
+    "expectedPages": [
+      5
+    ]
+  },
+  {
+    "question": "Which library is used for interface animations?",
+    "mustInclude": [
+      "framer motion"
+    ],
+    "expectedPages": [
+      4
+    ]
+  },
+  {
+    "question": "Which database stores the structured application data?",
+    "mustInclude": [
+      "postgresql"
+    ],
+    "expectedPages": [
+      2,
+      5
+    ]
+  },
+  {
+    "question": "Where are the uploaded PDF files stored?",
+    "mustInclude": [
+      "supabase storage"
+    ],
+    "expectedPages": [
+      5,
+      6
+    ]
+  },
+  {
+    "question": "What related data should be removed when a PDF is deleted?",
+    "mustInclude": [
+      "chunks",
+      "chats",
+      "summaries"
+    ],
+    "expectedPages": [
+      7
+    ]
+  },
+  {
+    "question": "Why is hiding an admin menu item not enough to secure admin features?",
+    "mustInclude": [
+      "backend"
+    ],
+    "expectedPages": [
+      6,
+      8
+    ]
+  },
+  {
+    "question": "Which kind of PDFs may need OCR?",
+    "mustInclude": [
+      "scanned"
+    ],
+    "expectedPages": [
+      3,
+      6,
+      8
+    ]
+  },
+  {
+    "question": "Which capabilities does the initial scope not assume support for?",
+    "mustInclude": [
+      "handwriting"
+    ],
+    "expectedPages": [
+      3
+    ]
+  },
+  {
+    "question": "What are the stages of the RAG workflow?",
+    "mustInclude": [
+      "extraction",
+      "chunking",
+      "retrieval"
+    ],
+    "expectedPages": [
+      4
+    ]
+  },
+  {
+    "question": "What happens to the text in step 3 of the request flow?",
+    "mustInclude": [
+      "chunks"
+    ],
+    "expectedPages": [
+      4
+    ]
+  },
+  {
+    "question": "Why does the report say a separate embedding solution is planned for semantic search?",
+    "mustInclude": [
+      "embedding"
+    ],
+    "expectedPages": [
+      6
+    ]
+  },
+  {
+    "question": "What should file validation check for uploaded PDFs?",
+    "mustInclude": [
+      "type",
+      "size"
+    ],
+    "expectedPages": [
+      8
+    ]
+  },
+  {
+    "question": "Where should API keys and service credentials be kept?",
+    "mustInclude": [
+      "server"
+    ],
+    "expectedPages": [
+      8
+    ]
+  },
+  {
+    "question": "What should the usage-limit tests verify?",
+    "mustInclude": [
+      "reset"
+    ],
+    "expectedPages": [
+      8
+    ]
+  },
+  {
+    "question": "Which future enhancement relates to page numbers or source passages?",
+    "mustInclude": [
+      "citations"
+    ],
+    "expectedPages": [
+      8
+    ]
+  },
+  {
+    "question": "What is the project domain?",
+    "mustInclude": [
+      "artificial intelligence"
+    ],
+    "expectedPages": [
+      1
+    ]
+  },
+  {
+    "question": "Which runtime and framework power the backend?",
+    "mustInclude": [
+      "node",
+      "express"
+    ],
+    "expectedPages": [
+      2,
+      4
+    ]
+  },
+  {
+    "question": "Does the report claim every module is fully implemented?",
+    "mustInclude": [
+      "implemented"
+    ],
+    "expectedPages": [
+      2
+    ]
+  },
+  {
+    "question": "Which routing library does the frontend use?",
+    "mustInclude": [
+      "react router"
+    ],
+    "expectedPages": [
+      4
+    ]
+  },
+  {
+    "question": "What does the report say RAG cannot guarantee?",
+    "mustInclude": [
+      "correct"
+    ],
+    "expectedPages": [
+      4
+    ]
+  },
+  {
+    "question": "What should dashboard analytics be based on?",
+    "mustInclude": [
+      "stored"
+    ],
+    "expectedPages": [
+      6
+    ]
+  },
+  {
+    "question": "Which frontend framework and which database does the project use?",
+    "mustInclude": [
+      "react",
+      "postgresql"
+    ],
+    "expectedPages": [
+      2,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "Who is the author of this report?",
+    "shouldAbstain": true
+  },
+  {
+    "question": "What is the monthly hosting cost of the platform?",
+    "shouldAbstain": true
+  },
+  {
+    "question": "How many users have registered on the platform?",
+    "shouldAbstain": true
+  },
+  {
+    "question": "Which university submitted this report?",
+    "shouldAbstain": true
+  },
+  {
+    "question": "What accuracy did the system achieve in its evaluation?",
+    "shouldAbstain": true
+  },
+  {
+    "question": "What is the capital of France?",
+    "shouldAbstain": true
+  }
+]

@@ -1,0 +1,370 @@
+{
+  "ranAt": "2026-12-30T02:55:05.451Z",
+  "summary": {
+    "total": 36,
+    "answerAccuracy": 1,
+    "retrievalHitRate": 0.9666666666666667,
+    "citationAccuracy": 0.9666666666666667,
+    "abstainAccuracy": 1,
+    "medianLatencyMs": 3346,
+    "p95LatencyMs": 4674
+  },
+  "rows": [
+    {
+      "question": "Which frontend framework and build tool does DocAI use?",
+      "expected": [
+        "react",
+        "vite"
+      ],
+      "answer": "DocAI uses the following frontend framework and build tool:\n\n*   **Framework:** React 19 [p. 4, p. 7]\n*   **Build tool:** Vite [p. 4, p. 7]",
+      "pass": true,
+      "latencyMs": 3979,
+      "httpError": null
+    },
+    {
+      "question": "What is the maximum number of chats a user can have per day?",
+      "expected": [
+        "15 chat"
+      ],
+      "answer": "A user is allowed \"15 chats per user per day\" [p. 7].",
+      "pass": true,
+      "latencyMs": 3195,
+      "httpError": null
+    },
+    {
+      "question": "How many summaries can a user generate per day?",
+      "expected": [
+        "5 summar"
+      ],
+      "answer": "A user can generate \"5 summaries per user per day\" [p. 7].",
+      "pass": true,
+      "latencyMs": 3037,
+      "httpError": null
+    },
+    {
+      "question": "What must a user do before using a different PDF?",
+      "expected": [
+        "delet"
+      ],
+      "answer": "The existing PDF must be deleted before another PDF is used [p. 7].",
+      "pass": true,
+      "latencyMs": 3275,
+      "httpError": null
+    },
+    {
+      "question": "Which service handles user authentication?",
+      "expected": [
+        "supabase auth"
+      ],
+      "answer": "Supabase Auth is the selected service for user authentication [p. 6].",
+      "pass": true,
+      "latencyMs": 3181,
+      "httpError": null
+    },
+    {
+      "question": "Which AI provider is used for summarization and question answering?",
+      "expected": [
+        "gemini"
+      ],
+      "answer": "The Google Gemini API is used for AI-based summarization and question answering [p. 2, p. 7].",
+      "pass": true,
+      "latencyMs": 4275,
+      "httpError": null
+    },
+    {
+      "question": "What does RAG stand for in this project?",
+      "expected": [
+        "retrieval-augmented generation"
+      ],
+      "answer": "In this project, RAG stands for \"Retrieval-Augmented Generation\" [p. 2].",
+      "pass": true,
+      "latencyMs": 2931,
+      "httpError": null
+    },
+    {
+      "question": "Which CSS framework is used for styling?",
+      "expected": [
+        "tailwind"
+      ],
+      "answer": "The CSS framework used for styling is Tailwind CSS v4 [p. 4].",
+      "pass": true,
+      "latencyMs": 3202,
+      "httpError": null
+    },
+    {
+      "question": "Which library is used to show charts on the dashboard?",
+      "expected": [
+        "recharts"
+      ],
+      "answer": "Recharts is used to present dashboard data visually [p. 5].",
+      "pass": true,
+      "latencyMs": 3246,
+      "httpError": null
+    },
+    {
+      "question": "Which library is used for interface animations?",
+      "expected": [
+        "framer motion"
+      ],
+      "answer": "Framer Motion is used for interface animations [p. 4].",
+      "pass": true,
+      "latencyMs": 3367,
+      "httpError": null
+    },
+    {
+      "question": "Which database stores the structured application data?",
+      "expected": [
+        "postgresql"
+      ],
+      "answer": "Supabase PostgreSQL stores structured application data such as profiles, document metadata, and chat records [p. 5].",
+      "pass": true,
+      "latencyMs": 4757,
+      "httpError": null
+    },
+    {
+      "question": "Where are the uploaded PDF files stored?",
+      "expected": [
+        "supabase storage"
+      ],
+      "answer": "Uploaded PDF files are stored using Supabase Storage [p. 6].",
+      "pass": true,
+      "latencyMs": 3254,
+      "httpError": null
+    },
+    {
+      "question": "What related data should be removed when a PDF is deleted?",
+      "expected": [
+        "chunks",
+        "chats",
+        "summaries"
+      ],
+      "answer": "When a PDF is deleted, the following associated data should be removed:\n\n*   Associated chunks [p. 7]\n*   Chats [p. 7]\n*   Summaries [p. 7]\n*   Dependent records and stored artifacts [p. 8]",
+      "pass": true,
+      "latencyMs": 3339,
+      "httpError": null
+    },
+    {
+      "question": "Why is hiding an admin menu item not enough to secure admin features?",
+      "expected": [
+        "backend"
+      ],
+      "answer": "Hiding a menu item alone is not sufficient security because admin-only access should be enforced by backend authorization checks as well as frontend route protection [p. 6].",
+      "pass": true,
+      "latencyMs": 3656,
+      "httpError": null
+    },
+    {
+      "question": "Which kind of PDFs may need OCR?",
+      "expected": [
+        "scanned"
+      ],
+      "answer": "Scanned or image-only PDFs may require OCR [p. 6, p. 8].",
+      "pass": true,
+      "latencyMs": 4674,
+      "httpError": null
+    },
+    {
+      "question": "Which capabilities does the initial scope not assume support for?",
+      "expected": [
+        "handwriting"
+      ],
+      "answer": "The initial scope does not assume support for:\n\n*   Every document format [p. 3]\n*   Handwriting recognition [p. 3]\n*   Guaranteed factual correctness [p. 3]\n*   Unrestricted document sizes [p. 3]",
+      "pass": true,
+      "latencyMs": 4067,
+      "httpError": null
+    },
+    {
+      "question": "What are the stages of the RAG workflow?",
+      "expected": [
+        "extraction",
+        "chunking",
+        "retrieval"
+      ],
+      "answer": "The RAG workflow consists of the following stages:\n\n*   PDF upload [p. 4]\n*   Text extraction [p. 4]\n*   Text chunking [p. 4]\n*   Relevant-chunk retrieval [p. 4]\n*   Context-aware Gemini prompt [p. 4]\n*   Answer shown to user [p. 4]",
+      "pass": true,
+      "latencyMs": 4062,
+      "httpError": null
+    },
+    {
+      "question": "What happens to the text in step 3 of the request flow?",
+      "expected": [
+        "chunks"
+      ],
+      "answer": "In step 3 of the request flow, the processing layer extracts the text and divides it into smaller chunks [p. 4].",
+      "pass": true,
+      "latencyMs": 3453,
+      "httpError": null
+    },
+    {
+      "question": "Why does the report say a separate embedding solution is planned for semantic search?",
+      "expected": [
+        "embedding"
+      ],
+      "answer": "A separate embedding model or service is planned because the currently selected Gemini account/model does not provide the required embedding support [p. 6].",
+      "pass": true,
+      "latencyMs": 3271,
+      "httpError": null
+    },
+    {
+      "question": "What should file validation check for uploaded PDFs?",
+      "expected": [
+        "type",
+        "size"
+      ],
+      "answer": "File validation should check the following for uploaded PDFs:\n\n*   File type [p. 8]\n*   File size [p. 8]\n*   Safe handling of invalid or damaged PDFs [p. 8]",
+      "pass": true,
+      "latencyMs": 3726,
+      "httpError": null
+    },
+    {
+      "question": "Where should API keys and service credentials be kept?",
+      "expected": [
+        "server"
+      ],
+      "answer": "API keys and service credentials should be kept on the server [p. 8]. You should not expose private keys in frontend code [p. 8].",
+      "pass": true,
+      "latencyMs": 3250,
+      "httpError": null
+    },
+    {
+      "question": "What should the usage-limit tests verify?",
+      "expected": [
+        "reset"
+      ],
+      "answer": "Usage-limit tests should verify:\n\n*   The daily chat limits [p. 8]\n*   The summary limits [p. 8]\n*   The reset behavior [p. 8]",
+      "pass": true,
+      "latencyMs": 3572,
+      "httpError": null
+    },
+    {
+      "question": "Which future enhancement relates to page numbers or source passages?",
+      "expected": [
+        "citations"
+      ],
+      "answer": "A planned future enhancement is to \"Improve answer citations by linking responses to page numbers or source passages\" [p. 8].",
+      "pass": true,
+      "latencyMs": 4245,
+      "httpError": null
+    },
+    {
+      "question": "What is the project domain?",
+      "expected": [
+        "artificial intelligence"
+      ],
+      "answer": "The project domain is:\n\n*   Artificial Intelligence [p. 1]\n*   Full-Stack Development [p. 1]\n*   Document Processing [p. 1]",
+      "pass": true,
+      "latencyMs": 3133,
+      "httpError": null
+    },
+    {
+      "question": "Which runtime and framework power the backend?",
+      "expected": [
+        "node",
+        "express"
+      ],
+      "answer": "The backend is powered by the following:\n\n*   Runtime: \"Node.js\" [p. 2, p. 4]\n*   Framework: \"Express\" [p. 2, p. 4]",
+      "pass": true,
+      "latencyMs": 3346,
+      "httpError": null
+    },
+    {
+      "question": "Does the report claim every module is fully implemented?",
+      "expected": [
+        "implemented"
+      ],
+      "answer": "The report does not claim that every module is fully implemented. It indicates the following:\n\n*   The project is described as a \"modular foundation for continued development\" [p. 9].\n*   The report includes a submission checklist that instructs users to \"Update any feature descriptions that do not match the current implementation\" [p. 9].\n*   Specific components, such as \"semantic search,\" are described as \"planned advanced retrieval\" capabilities rather than fully implemented features [p. 6].\n*   The document notes that some capabilities, such as \"systematic evaluation,\" are areas where the project \"can be extended\" to improve usefulness and reliability [p. 9].",
+      "pass": true,
+      "latencyMs": 3713,
+      "httpError": null
+    },
+    {
+      "question": "Which routing library does the frontend use?",
+      "expected": [
+        "react router"
+      ],
+      "answer": "The frontend uses \"React Router DOM\" to manage navigation between application pages [p. 4].",
+      "pass": true,
+      "latencyMs": 3814,
+      "httpError": null
+    },
+    {
+      "question": "What does the report say RAG cannot guarantee?",
+      "expected": [
+        "correct"
+      ],
+      "answer": "The report states that RAG does not guarantee:\n\n*   That every answer will be correct [p. 4].\n*   Factual correctness [p. 3].",
+      "pass": true,
+      "latencyMs": 3727,
+      "httpError": null
+    },
+    {
+      "question": "What should dashboard analytics be based on?",
+      "expected": [
+        "stored"
+      ],
+      "answer": "Dashboard analytics should be based on actual stored application data rather than static demonstration values [p. 6].",
+      "pass": true,
+      "latencyMs": 3546,
+      "httpError": null
+    },
+    {
+      "question": "Which frontend framework and which database does the project use?",
+      "expected": [
+        "react",
+        "postgresql"
+      ],
+      "answer": "The project uses the following:\n\n*   Frontend framework: \"React 19\" [p. 4]\n*   Database: \"Supabase PostgreSQL\" [p. 5]",
+      "pass": true,
+      "latencyMs": 3491,
+      "httpError": null
+    },
+    {
+      "question": "Who is the author of this report?",
+      "expected": "ABSTAIN",
+      "answer": "I could not find this information in the uploaded document.",
+      "pass": true,
+      "latencyMs": 3109,
+      "httpError": null
+    },
+    {
+      "question": "What is the monthly hosting cost of the platform?",
+      "expected": "ABSTAIN",
+      "answer": "I could not find this information in the uploaded document.",
+      "pass": true,
+      "latencyMs": 2918,
+      "httpError": null
+    },
+    {
+      "question": "How many users have registered on the platform?",
+      "expected": "ABSTAIN",
+      "answer": "I could not find this information in the uploaded document.",
+      "pass": true,
+      "latencyMs": 3242,
+      "httpError": null
+    },
+    {
+      "question": "Which university submitted this report?",
+      "expected": "ABSTAIN",
+      "answer": "I could not find this information in the uploaded document.",
+      "pass": true,
+      "latencyMs": 3452,
+      "httpError": null
+    },
+    {
+      "question": "What accuracy did the system achieve in its evaluation?",
+      "expected": "ABSTAIN",
+      "answer": "I could not find this information in the uploaded document.",
+      "pass": true,
+      "latencyMs": 3272,
+      "httpError": null
+    },
+    {
+      "question": "What is the capital of France?",
+      "expected": "ABSTAIN",
+      "answer": "I could not find this information in the uploaded document.",
+      "pass": true,
+      "latencyMs": 3217,
+      "httpError": null
+    }
+  ]
+}
